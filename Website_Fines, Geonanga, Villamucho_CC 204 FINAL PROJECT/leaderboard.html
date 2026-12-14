@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard | Tournament Rankings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap" rel="stylesheet">
+
+  <!-- Same styles as the other pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <p class="nav"><a href="index.html">All rankings</a> <a href="admin.html">Admin page</a></p>
+  </header>
+
+  <main class="podium-page">
+    <div class="podium-title">
+      <h1>Leaderboard</h1>
+      <span class="title-line"></span>
+      <p class="hint">Select a team card to view details.</p>
+      <!-- leaderboard.js writes the status here -->
+      <p id="status" class="status" role="status">Loading...</p>
+    </div>
+
+    <!-- leaderboard.js fills this with the three team cards -->
+    <ol id="cards" class="cards"></ol>
+  </main>
+
+  <script src="details.js"></script>
+  <script src="leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+1	Team Fines	0	0	0	0
+2	Team Atando	0	0	0	0
+3	Team Geonanga	0	0	0	0
+4	Team Sabale	0	0	0	0
+5	Team Rosal	0	0	0	0
+6	Team Catamin	0	0	0	0
+7	Team Villamucho	0	0	0	0
+8	Team Mantac	0	0	0	0
+9	Team Sales	0	0	0	0
+10	Team Agulto	0	0	0	0
+11	Mercury Drugstore	0	0	0	0
+12	Rose Pharmacy	0	0	0	0
+13	Grace Pharmacy	0	0	0	0
+14	Charles Pharmacy	0	0	0	0
+15	Adi Pharmacy	0	0	0	0
+16	Jenila Pharmacy	0	0	0	0
+17	Darel Pharmacy	0	0	0	0
+18	JD's Drugstore	0	0	0	0
+19	Buboy's Drugstore	0	0	0	0
+20	Basta Drugstore	0	0	0	0
+21	7/11	0	0	0	0
+22	24/7	0	0	0	0
+23	11/11	0	0	0	0
+24	12/51	0	0	0	0
+25	10/10	0	0	0	0
+26	Bong Bong Marcos	0	0	0	0
+27	Leni Robredo	0	0	0	0
+28	Rodrigo Duterte	0	0	0	0
+29	Donald Trump	0	0	0	0
+30	Manny Paquiao	0	0	0	0
+31	Nagkaon ka na lab?	0	0	0	0
+32	Sori ky saba gd ni sila ba :(	0	0	0	0
+33	aymisyu...	0	0	0	0
+34	mwuah <3	0	0	0	0
+35	No to pax silica	0	0	0	0
+36	Team 36	0	0	0	0
+37	Team 37	0	0	0	0
+38	Team 38	0	0	0	0
+39	Team 39	0	0	0	0
+40	Team 40	0	0	0	0
+41	Team 41	0	0	0	0
+42	Team 42	0	0	0	0
+43	Team 43	0	0	0	0
+44	Team 44	0	0	0	0
+45	Team 45	0	0	0	0
+46	Team 46	0	0	0	0
+47	Team 47	0	0	0	0
+48	Team 48	0	0	0	0
+49	Team 49	0	0	0	0
+50	Team 50	0	0	0	0

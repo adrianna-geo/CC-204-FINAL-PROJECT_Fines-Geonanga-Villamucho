@@ -1,0 +1,629 @@
+/* style.css
+   One stylesheet shared by every page (index, leaderboard, admin).
+   Theme: dark space, purple team bars, neon lime accents. */
+
+/* ---------- Colors and fonts ----------
+   Variables are defined once here and reused below with var(--name). */
+:root {
+  --bg: #050309;
+  --panel: rgba(18, 9, 36, 0.9);   /* boxes on the admin page */
+  --ink: #ffffff;                  /* main text */
+  --muted: #b9a9d9;                /* secondary text */
+  --purple: #9a3bff;               /* team bars and cards */
+  --purple-light: #b061ff;         /* hover color */
+  --line: #3d2a66;                 /* borders */
+  --lime: #d6ff2e;                 /* accent color */
+  --danger: #ff7a90;               /* errors and reset */
+  --font: "Tektur", "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+
+  /* Purple circuit lines drawn in the top corners (a small SVG picture). */
+  --circuit: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27340%27 viewBox=%270 0 160 340%27 fill=%27none%27 stroke=%27%237c2ae8%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M64 0V46L40 70V150L18 172V300%27/%3E%3Cpath d=%27M104 0V30L84 50V120%27/%3E%3Cpath d=%27M130 12L110 32V90%27/%3E%3Cpath d=%27M0 120L24 96V60%27/%3E%3Ccircle cx=%2718%27 cy=%27312%27 r=%275%27/%3E%3Ccircle cx=%2784%27 cy=%27132%27 r=%275%27/%3E%3Ccircle cx=%27110%27 cy=%27102%27 r=%275%27/%3E%3Ccircle cx=%2724%27 cy=%2748%27 r=%275%27/%3E%3Ccircle cx=%27130%27 cy=%276%27 r=%274%27/%3E%3C/svg%3E");
+}
+
+/* Make width include padding and borders, which is easier to reason about. */
+* { box-sizing: border-box; }
+
+/* ---------- Page background ----------
+   Black, with tiny white dots for stars and a soft purple glow at the bottom. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 90px 120px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 150px 70px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(154, 59, 255, 0.22), transparent);
+  background-size: 190px 190px, 240px 240px, 330px 330px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 50% 100%;
+  background-repeat: repeat, repeat, repeat, no-repeat;
+}
+
+/* The two circuit pictures in the top corners. The right one is a mirror copy. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 10rem;
+  height: 21rem;
+  background: var(--circuit) no-repeat;
+  background-size: contain;
+  pointer-events: none;   /* clicks go through them */
+  z-index: 0;
+}
+body::before { left: 0; }
+body::after { right: 0; transform: scaleX(-1); }
+
+/* Page content sits above the circuit pictures. */
+header, main { position: relative; z-index: 1; }
+
+a { color: var(--ink); text-underline-offset: 0.25em; }
+a:hover { color: var(--lime); }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* Hidden on screen but still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Page title ---------- */
+.top {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7.5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+/* A line of links under the title (leaderboard and admin pages). */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Status line. script.js adds the "error" class when the server cannot be reached. */
+.status {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.status.error,
+.message.error { color: var(--danger); }
+
+/* =====================================================
+   Rankings page (index.html)
+   ===================================================== */
+
+/* Admin link on the left, pager in the middle, top 3 link on the right. */
+.pager-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem;
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pager-row .link-right { justify-self: end; text-align: right; }
+
+/* The  <-  1 - 10  ->  control. */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--lime);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.pager button {
+  padding: 0.1rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--lime);
+  font: inherit;
+  cursor: pointer;
+}
+.pager button:disabled { opacity: 0.3; cursor: default; }
+
+.search-row { margin: 0.75rem 0 0; text-align: center; }
+
+input[type="search"],
+input[type="text"],
+input[type="number"],
+select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--purple);
+  border-radius: 0;
+  background: #0d0718;
+  color: var(--ink);
+  font: inherit;
+}
+
+input[type="search"] { width: min(100%, 22rem); }
+
+/* The list of teams. The first half fills the left column, the second half the right.
+   script.js sets --rows to the number of rows. */
+.team-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* minmax(0, ...) lets long names shrink instead of widening the page */
+  grid-template-rows: repeat(var(--rows, 5), auto);
+  grid-auto-flow: column;   /* fill down the left column first */
+  gap: 1.1rem 0.3rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The glow goes on the list item, because clip-path on the bar would cut it off. */
+.team-list li {
+  filter: drop-shadow(0 0 8px rgba(154, 59, 255, 0.5));
+}
+.team-list li:has(:focus-visible) {
+  filter: drop-shadow(0 0 0 var(--lime)) drop-shadow(0 0 6px var(--lime));
+}
+
+/* One purple bar. It is a button, so tapping it opens the details. */
+.team-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1.75rem;
+  border: 0;
+  background: var(--purple);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.team-bar:hover { background: var(--purple-light); }
+.team-bar:focus-visible { outline: none; }   /* the glow above shows the focus instead */
+
+/* Left bars have a pointed left end. Right bars are mirrored, with a pointed right end. */
+.team-list li.left .team-bar {
+  clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%);
+}
+.team-list li.right .team-bar {
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%);
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.team-bar .rank { color: var(--lime); font-weight: 700; }
+.team-bar .sep { color: rgba(255, 255, 255, 0.6); }
+
+/* Long names get "..." instead of breaking the layout. */
+.team-bar .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-list li.empty {
+  grid-column: 1 / -1;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  filter: none;
+}
+
+/* The sentence under the list. The underlined words are buttons that change the sorting. */
+.sort-line {
+  max-width: 52rem;
+  margin: 2rem auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  line-height: 2;
+  text-transform: uppercase;
+}
+
+.sort-link {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.sort-link:hover { background: none; color: var(--lime); }
+
+/* The sorting that is on right now. */
+.sort-link[aria-pressed="true"] { color: var(--lime); font-weight: 700; }
+
+.tiebreak {
+  max-width: 46rem;
+  margin: 1rem auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* Phones: one column, every bar pointing left. */
+@media (max-width: 640px) {
+  body::before, body::after { width: 5rem; height: 10.5rem; }
+
+  .pager-row { grid-template-columns: 1fr 1fr; }
+  .pager { grid-column: 1 / -1; order: -1; justify-content: center; }
+
+  .team-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+  .team-list li.right .team-bar {
+    clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%);
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* =====================================================
+   Details pop-up (shared by index and leaderboard, built by details.js)
+   ===================================================== */
+
+dialog.details {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;                 /* the padding is on .details-inner, so a click on the dark area closes it */
+  border: 2px solid var(--lime);
+  background: #0d0718;
+  color: var(--ink);
+  font-family: var(--font);
+}
+dialog.details::backdrop { background: rgba(0, 0, 0, 0.75); }
+
+.details-inner { padding: 1.5rem; }
+
+.details-id {
+  margin: 0;
+  color: var(--lime);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.details h2 {
+  margin: 0.25rem 0 1.25rem;
+  font-size: 1.9rem;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;    /* very long names wrap instead of overflowing */
+}
+
+/* The six numbers sit in a grid that wraps on small screens. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+.stats dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stats dd { margin: 0; font-size: 1.6rem; font-weight: 700; }
+
+#details-close,
+button.primary {
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  background: var(--purple);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#details-close:hover,
+button.primary:hover { background: var(--purple-light); }
+
+/* =====================================================
+   Top 3 page (leaderboard.html)
+   ===================================================== */
+
+/* Cards on the left, title on the right. */
+.podium-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: center;
+  padding-top: 2.5rem;
+}
+.podium-title { grid-column: 2; grid-row: 1; }
+.cards { grid-column: 1; grid-row: 1; }
+
+/* "Leaderboard" is a longer word than the other titles, so it gets a smaller size to fit its column. */
+.podium-title h1 {
+  text-align: left;
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  letter-spacing: 0.05em;
+}
+
+/* The line with a dot at the start, under the title. */
+.title-line {
+  position: relative;
+  display: block;
+  height: 2px;
+  margin: 1.25rem 0 1rem;
+  background: var(--ink);
+}
+.title-line::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.podium-title .status { margin: 0.5rem 0 0; text-align: left; }
+.hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* lets long names shrink instead of widening the page */
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card sits a little further right than the one above it. */
+.cards li {
+  position: relative;
+  margin-top: 0.9rem;
+  filter: drop-shadow(0 0 10px rgba(154, 59, 255, 0.45));
+}
+.cards li:nth-child(2) { margin-left: 8%; }
+.cards li:nth-child(3) { margin-left: 16%; }
+.cards li:has(:focus-visible) {
+  filter: drop-shadow(0 0 0 var(--lime)) drop-shadow(0 0 8px var(--lime));
+}
+
+/* The lime warning stripes above each card. */
+.cards li::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: 36%;
+  width: 38%;
+  height: 0.9rem;
+  background: repeating-linear-gradient(115deg, var(--lime) 0 0.6rem, transparent 0.6rem 1.1rem);
+  clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%);
+}
+
+/* A card is a lime frame (the button) with a purple body inside it. */
+.card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--lime);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 1.6rem 100%, 0 calc(100% - 1.6rem));
+}
+.card:focus-visible { outline: none; }
+
+.card-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 4px;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--purple);
+  clip-path: polygon(0 0, calc(100% - 1.45rem) 0, 100% 1.45rem, 100% 100%, 1.45rem 100%, 0 calc(100% - 1.45rem));
+}
+.card:hover .card-body { background: var(--purple-light); }
+
+.card-id {
+  position: absolute;
+  top: 0.6rem;
+  right: 2.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.medal { flex: none; width: 4.25rem; height: 5rem; }
+.medal text { font-family: var(--font); font-size: 18px; font-weight: 700; fill: currentColor; }
+
+.card-info { min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+
+.card-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.card-wins {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.card-wins b { color: var(--lime); font-size: 1.3rem; }
+
+@media (max-width: 760px) {
+  .podium-page { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
+  .podium-title, .cards { grid-column: 1; }
+  .podium-title { grid-row: 1; }
+  .cards { grid-row: 2; }
+  .cards li:nth-child(2) { margin-left: 1rem; }
+  .cards li:nth-child(3) { margin-left: 2rem; }
+  .card-body { gap: 0.9rem; padding: 1.4rem 1rem 1.1rem; }
+  .medal { width: 3.4rem; height: 4rem; }
+}
+
+/* =====================================================
+   Admin page (admin.html)
+   ===================================================== */
+
+/* The success or error message under the title. Lime when it worked, red when it failed. */
+.message {
+  min-height: 1.5rem;
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--lime);
+}
+
+/* A bordered box that groups one part of the admin page. */
+.panel {
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border: 2px solid var(--purple);
+  background: var(--panel);
+}
+.panel h2 {
+  margin: 0 0 0.5rem;
+  color: var(--lime);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.panel p { margin: 0 0 1rem; color: var(--muted); }
+
+/* The "record a game" form: a team drop-down and a score on each line. */
+.game-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;   /* wide team box, narrow score box. minmax(0, ...) lets a long team name shrink instead of widening the page */
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.field select, .field input { width: 100%; max-width: 100%; }
+.field label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The rename list scrolls inside its box, so the page does not become 50 rows tall. */
+.table-wrap {
+  overflow: auto;
+  max-height: 26rem;
+  border: 1px solid var(--line);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;   /* digits line up in columns */
+}
+
+th, td {
+  padding: 0.5rem 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #1a0d33;
+  border-bottom: 2px solid var(--purple);
+  color: var(--lime);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+td { border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: none; }
+
+th.team, td.name-cell { text-align: left; width: 100%; }
+th.rank, td.rank { text-align: center; }
+td.rank { color: var(--lime); font-weight: 700; }
+td.name-cell input { width: 100%; min-width: 9rem; }
+td.record { color: var(--muted); }
+
+/* Buttons on the admin page. Plain purple is the main action. */
+button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--purple);
+  border-radius: 0;
+  background: var(--purple);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+button:hover { background: var(--purple-light); }
+button:disabled { opacity: 0.4; cursor: default; }
+
+/* Less important buttons are outlined instead of filled. */
+button.secondary { background: transparent; color: var(--ink); }
+button.secondary:hover { background: rgba(154, 59, 255, 0.3); }
+
+/* Reset is destructive, so it is red. */
+button.danger {
+  border-color: var(--danger);
+  background: transparent;
+  color: var(--danger);
+}
+button.danger:hover { background: rgba(255, 122, 144, 0.15); }
+
+/* The pager arrows keep their plain look when hovered (the rule above would fill them). */
+.pager button:hover { background: none; color: var(--ink); }

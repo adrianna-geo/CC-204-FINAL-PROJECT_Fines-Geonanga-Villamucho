@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Tournament Rankings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap" rel="stylesheet">
+
+  <!-- The admin page reuses the same styles as the rankings page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>Admin</h1>
+    <p class="status">Record game results and rename teams. The rankings page updates within a few seconds.</p>
+    <p class="nav"><a href="index.html">Back to rankings</a> <a href="leaderboard.html">Leaderboard page</a></p>
+  </header>
+
+  <main>
+    <!-- script (admin.js) writes success and error messages here -->
+    <p id="message" class="message" role="status"></p>
+
+    <!-- Part 1: record a game. The higher score gets a win, the other team gets a loss. -->
+    <section class="panel">
+      <h2>Record a game</h2>
+      <p>The team with the higher score gets a win. The other team gets a loss. Both teams' points are updated.</p>
+
+      <form id="game-form">
+        <div class="game-line">
+          <div class="field">
+            <label for="team-a">Team A</label>
+            <select id="team-a" required></select>
+          </div>
+          <div class="field">
+            <label for="score-a">Score</label>
+            <input id="score-a" type="number" min="0" max="9999" step="1" required>
+          </div>
+        </div>
+
+        <div class="game-line">
+          <div class="field">
+            <label for="team-b">Team B</label>
+            <select id="team-b" required></select>
+          </div>
+          <div class="field">
+            <label for="score-b">Score</label>
+            <input id="score-b" type="number" min="0" max="9999" step="1" required>
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Save result</button>
+      </form>
+    </section>
+
+    <!-- Part 2: rename teams. The admin can type any name (up to 30 characters). -->
+    <section class="panel">
+      <h2>Rename teams</h2>
+      <p>Change a name, then press Save on that row.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="rank">No.</th>
+              <th scope="col" class="team">Team name</th>
+              <th scope="col">W-L</th>
+              <th scope="col"><span class="visually-hidden">Save</span></th>
+            </tr>
+          </thead>
+          <tbody id="team-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Part 3: start over. Names are kept, results are cleared. -->
+    <section class="panel">
+      <h2>Start over</h2>
+      <p>Set every team back to no wins, no losses, and no points. Team names stay.</p>
+      <button id="reset" type="button" class="danger">Reset all results</button>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

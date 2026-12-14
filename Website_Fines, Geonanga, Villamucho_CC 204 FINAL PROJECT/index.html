@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tournament Rankings</title>
+
+  <!-- Font from Google Fonts. If offline, the fallback fonts in style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap" rel="stylesheet">
+
+  <!-- Our styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>Tournament Rankings</h1>
+  </header>
+
+  <main>
+    <!-- Admin link on the left, the page arrows in the middle, top 3 link on the right -->
+    <nav class="pager-row" aria-label="Rankings navigation">
+      <a href="admin.html">Admin page</a>
+
+      <div class="pager">
+        <button id="prev" type="button" aria-label="Previous 10 teams">&larr;</button>
+        <span id="range" aria-live="polite">1 - 10</span>
+        <button id="next" type="button" aria-label="Next 10 teams">&rarr;</button>
+      </div>
+
+      <a class="link-right" href="leaderboard.html">Leaderboard page</a>
+    </nav>
+
+    <div class="search-row">
+      <label for="search" class="visually-hidden">Search teams</label>
+      <input id="search" type="search" placeholder="Search for a team" autocomplete="off">
+    </div>
+
+    <!-- script.js fills this list with up to 10 team bars per page -->
+    <ol id="list" class="team-list"></ol>
+
+    <!-- Choose how the list is sorted. The underlined words are buttons.
+         script.js reads data-sort and asks the Java server for that order. -->
+    <div class="sort-line" role="group" aria-label="Sort teams by">
+      Sort by
+      <button type="button" class="sort-link" data-sort="id" aria-pressed="true">ID</button>,
+      <button type="button" class="sort-link" data-sort="wins" aria-pressed="false">most wins</button>,
+      <button type="button" class="sort-link" data-sort="losses" aria-pressed="false">most losses</button>,
+      <button type="button" class="sort-link" data-sort="pointsFor" aria-pressed="false">most points for</button>,
+      <button type="button" class="sort-link" data-sort="pointsAgainst" aria-pressed="false">most points against</button>,
+      <button type="button" class="sort-link" data-sort="pointDifference" aria-pressed="false">most points difference</button>,
+      and <button type="button" class="sort-link" data-sort="name" aria-pressed="false">team name A-Z</button>.
+      <br>Select a team to view details.
+    </div>
+
+    <!-- The tie-break rules, in the same order as compareTeams in Rankings.java -->
+    <p class="tiebreak">Teams with the same value are ordered by most wins, fewest losses, most points, highest point difference, and team name A-Z.</p>
+
+    <p id="status" class="status" role="status">Loading rankings...</p>
+  </main>
+
+  <!-- details.js is the shared pop-up. script.js must come after it. -->
+  <script src="details.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
